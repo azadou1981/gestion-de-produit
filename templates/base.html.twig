@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Gestion Produit{% endblock %}</title>
+        <link rel="stylesheet" href="{{ asset('css/styleGlobal.css') }}">
         {% block stylesheets %}
         {% endblock %}
 
@@ -18,6 +19,58 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <!-- Navbar -->
+        <nav>
+            <div class="container">
+                <div class="navbar">
+                    <a class="navbar-brand" href="{{ path('home_index') }}">Gestion Produit</a>
+                    <button class="navbar-toggler" id="navbarToggler">☰</button>
+                    <ul class="navbar-nav" id="navbarMenu">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('product_index') }}">Produits</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Panier</a>
+                        </li>
+                        {% if app.user %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">{{ app.user.email }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_register') }}">Inscription</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="py-4">
+            <div class="container">
+                {% block body %}{% endblock %}
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-3">
+            <p>&copy; 2026 Gestion Produit. Tous droits réservés.</p>
+        </footer>
+
+        <script>
+            const navbarToggler = document.getElementById('navbarToggler');
+            const navbarMenu = document.getElementById('navbarMenu');
+            
+            navbarToggler.addEventListener('click', () => {
+                navbarMenu.classList.toggle('show');
+            });
+        </script>
     </body>
 </html>

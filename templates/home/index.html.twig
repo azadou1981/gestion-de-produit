@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Gestion Produit{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/styleAccueil.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold">Bienvenue</h1>
+            <p class="lead">Découvrez notre sélection de produits de qualité.</p>
+            <a href="{{ path('product_index') }}" class="btn btn-primary btn-lg">Voir tous les produits</a>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://via.placeholder.com/500x400" alt="Hero image" class="img-fluid">
+        </div>
+    </div>
+
+    <hr>
+
+    <h2 class="mb-4">Produits récents</h2>
+    {% if products is empty %}
+        <p>Aucun produit disponible pour le moment.</p>
+    {% else %}
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if product.imageUrl %}
+                            <img src="{{ product.imageUrl }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-truncate">{{ product.description ?: 'Pas de description.' }}</p>
+                            <p class="text-muted">{{ product.category ? product.category.name : 'Aucune catégorie' }}</p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <strong class="text-primary">{{ product.price | number_format(0, ',', ' ') }} €</strong>
+                            <a href="{{ path('product_show', {id: product.id}) }}" class="btn btn-sm btn-outline-primary float-end">Voir plus</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

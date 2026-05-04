@@ -1,0 +1,121 @@
+/* ===== AUTHENTIFICATION (LOGIN & REGISTER) ===== */
+
+.center-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.center-form .card {
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.card-center {
+    text-align: center;
+}
+
+.card-center .card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.card-center .form-group {
+    text-align: left;
+}
+
+.card-center .form-group:last-of-type {
+    margin-bottom: 2rem;
+}
+
+.card-center .btn {
+    width: 100%;
+}
+
+.card-center .divider {
+    margin: 2rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.card-center p {
+    margin: 1rem 0;
+    color: var(--text-light);
+}
+
+.card-center a {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.card-center a:hover {
+    color: var(--accent-color);
+}
+
+.alert {
+    margin-bottom: 1.5rem;
+}
+
+.form-check {
+    justify-content: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.form-text {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .center-form {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+
+    .center-form .card {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .card-center .card-title {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .center-form .card {
+        margin: 1rem 0;
+        padding: 1.25rem;
+    }
+
+    .card-center .card-title {
+        font-size: 1.2rem;
+    }
+
+    .form-label {
+        font-size: 0.95rem;
+    }
+
+    .form-control,
+    .form-input {
+        padding: 0.65rem;
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+    }
+}

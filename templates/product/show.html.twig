@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Gestion Produit{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/styleDetail.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-lg-6">
+            {% if product.imageUrl %}
+                <img src="{{ product.imageUrl }}" alt="{{ product.name }}" class="img-fluid rounded mb-3">
+            {% else %}
+                <img src="https://via.placeholder.com/500x400" alt="{{ product.name }}" class="img-fluid rounded mb-3">
+            {% endif %}
+        </div>
+
+        <div class="col-lg-6">
+            <h1 class="mb-3">{{ product.name }}</h1>
+            
+            {% if product.category %}
+                <p class="text-muted">Catégorie: <strong>{{ product.category.name }}</strong></p>
+            {% endif %}
+
+            <hr>
+
+            <h3 class="text-primary mb-3">{{ product.price | number_format(0, ',', ' ') }} €</h3>
+
+            <p class="lead">
+                {% if product.stock > 0 %}
+                    <span class="badge bg-success me-2">En stock ({{ product.stock }})</span>
+                {% else %}
+                    <span class="badge bg-danger me-2">Rupture de stock</span>
+                {% endif %}
+            </p>
+
+            <h4 class="mt-4">Description</h4>
+            <p class="text-justify">{{ product.description ?: 'Pas de description disponible.' }}</p>
+
+            <div class="mt-5">
+                {% if product.stock > 0 %}
+                    <button class="btn btn-primary btn-lg" disabled>Ajouter au panier (bientôt disponible)</button>
+                {% else %}
+                    <button class="btn btn-secondary btn-lg" disabled>Produit indisponible</button>
+                {% endif %}
+            </div>
+
+            <p class="mt-4">
+                <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">Retour à la liste</a>
+            </p>
+        </div>
+    </div>
+{% endblock %}
